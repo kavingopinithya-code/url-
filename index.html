@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Glam URL | Actual Links</title>
+    <style>
+        /* --- CSS Reset & Variables --- */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            --surface-color: #1e1e2f;
+            --surface-light: #2a2a3d;
+            --text-color: #ffffff;
+            --text-secondary: #a0a0b0;
+            --accent-color: #00f260; /* Green for active links */
+            --danger-color: #f53844;
+            --border-radius: 12px;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(180deg, #0f0c29, #302b63, #24243e);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 0;
+            flex: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+        }
+
+        .logo::after {
+            content: '.LINK';
+            -webkit-text-fill-color: white;
+            font-size: 1rem;
+            vertical-align: super;
+        }
+
+        /* --- Input Card --- */
+        .card {
+            background: var(--surface-color);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+        }
+
+        @media (min-width: 600px) {
+            .input-group {
+                flex-direction: row;
+            }
+        }
+
+        input {
+            flex: 1;
+            background: var(--surface-light);
+            border: 2px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 16px;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #0072ff;
+            background: #33334d;
+        }
+
+        .btn {
+            padding: 16px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-shorten {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 117, 252, 0.4);
+        }
+
+        .btn-shorten:active { transform: scale(0.96); }
+
+        .error {
+            color: var(--danger-color);
+            font-size: 0.85rem;
+            margin-top: 10px;
+            min-height: 18px;
+        }
+
+        /* --- Link Item Styling --- */
+        .link-item {
+            background: var(--surface-light);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.02);
+            transition: transform 0.2s;
+        }
+        
+        .link-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .original-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .original-url-text {
+            color: #ccc;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 15px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .divider {
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            margin: 10px 0;
+        }
+
+        .short-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* --- THE ACTUAL LINK STYLE --- */
+        .actual-link {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none; /* No underline */
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 2px;
+        }
+
+        .actual-link:hover {
+            color: white;
+            border-bottom: 2px solid var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 242, 96, 0.5);
+        }
+
+        .external-icon {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* --- Action Buttons --- */
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: rgba(255,255,255,0.08);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .action-btn.delete {
+            background: rgba(245, 56, 68, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .action-btn.delete:hover {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        /* --- Toast --- */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 1000;
+            border: 1px solid #333;
+        }
+
+        .toast.show { opacity: 1; }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* Mobile layout adjustment for actions */
+        @media (max-width: 500px) {
+            .short-section { flex-direction: column; align-items: flex-start; }
+            .actions { width: 100%; justify-content: flex-end; }
+            .actual-link { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Glam URL</div>
+    </header>
+
+    <div class="container">
+        <!-- Input -->
+        <div class="card">
+            <form id="shortenerForm" onsubmit="handleShorten(event)">
+                <div class="input-group">
+                    <input type="url" id="urlInput" placeholder="Paste your long URL here..." required>
+                    <button type="submit" class="btn btn-shorten">SHORTEN</button>
+                </div>
+                <div id="errorMsg" class="error"></div>
+            </form>
+        </div>
+
+        <!-- List -->
+        <div id="linkList">
+            <!-- Links injected here -->
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Link copied to clipboard!</div>
+
+    <script>
+        const STORAGE_KEY = 'glam_url_data_v3';
+
+        // --- Core Functions ---
+        function getLinks() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : [];
+        }
+
+        function saveLinks(links) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+        }
+
+        function generateCode() {
+            return Math.random().toString(36).substring(2, 8);
+        }
+
+        function addLink(original) {
+            const links = getLinks();
+            const code = generateCode();
+            const newLink = {
+                id: Date.now(),
+                original: original,
+                short: 'glam.url/' + code
+            };
+            links.unshift(newLink);
+            saveLinks(links);
+            render();
+        }
+
+        function removeLink(id) {
+            let links = getLinks();
+            links = links.filter(l => l.id !== id);
+            saveLinks(links);
+            render();
+        }
+
+        // --- User Interaction ---
+        function handleShorten(e) {
+            e.preventDefault();
+            const input = document.getElementById('urlInput');
+            const errorEl = document.getElementById('errorMsg');
+            const url = input.value.trim();
+
+            // URL Validation
+            try {
+                new URL(url);
+            } catch (_) {
+                // Try prepending https
+                const withProtocol = 'https://' + url;
+                try {
+                    new URL(withProtocol);
+                    addLink(withProtocol);
+                    input.value = '';
+                    errorEl.textContent = '';
+                    return;
+                } catch (_) {
+                    errorEl.textContent = "Please enter a valid website URL.";
+                    return;
+                }
+            }
+
+            addLink(url);
+            input.value = '';
+            errorEl.textContent = '';
+            showToast('Short Link Generated!');
+        }
+
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('Link copied to clipboard!');
+            } catch (err) {
+                showToast('Failed to copy');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        // --- RENDER ---
+        function render() {
+            const listEl = document.getElementById('linkList');
+            const links = getLinks();
+
+            if (links.length === 0) {
+                listEl.innerHTML = '<div class="empty-state">Your generated links will appear here.</div>';
+                return;
+            }
+
+            listEl.innerHTML = links.map(link => `
+                <div class="link-item">
+                    <span class="original-label">Original URL</span>
+                    <a href="${link.original}" target="_blank" class="original-url-text" title="${link.original}">${link.original}</a>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="short-section">
+                        <!-- THIS IS THE ACTUAL LINK -->
+                        <a href="${link.original}" target="_blank" class="actual-link">
+                            ${link.short}
+                            <span class="external-icon">↗</span>
+                        </a>
+                        
+                        <div class="actions">
+                            <button class="action-btn" onclick="copyToClipboard('${link.short}')">Copy</button>
+                            <button class="action-btn delete" onclick="removeLink(${link.id})">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        render();
+    </script>
+</body>
+</html>
